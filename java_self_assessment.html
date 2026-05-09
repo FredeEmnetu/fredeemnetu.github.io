@@ -1,0 +1,691 @@
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+    padding: 20px;
+    line-height: 1.5;
+  }
+
+  :root {
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+
+    --success: #16a34a;
+    --warning: #ca8a04;
+    --danger: #dc2626;
+    --info: #2563eb;
+
+    --bg-card: #ffffff;
+    --bg-soft: #f9fafb;
+
+    --border: #d1d5db;
+    --border-light: #e5e7eb;
+  }
+
+  #sum {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 18px;
+    margin-bottom: 18px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    flex-wrap: wrap;
+  }
+
+  .sblk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 70px;
+  }
+
+  .snum {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .slbl {
+    font-size: 12px;
+    margin-top: 4px;
+    color: var(--text-muted);
+  }
+
+  .snum.k { color: var(--success); }
+  .snum.p { color: var(--warning); }
+  .snum.g { color: var(--danger); }
+  .snum.u { color: var(--text-muted); }
+
+  .sdiv {
+    width: 1px;
+    height: 40px;
+    background: var(--border-light);
+  }
+
+  .stot {
+    margin-left: auto;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  .prog {
+    display: flex;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e5e7eb;
+    margin-bottom: 20px;
+  }
+
+  .pk, .pp, .pg {
+    transition: width 0.3s ease;
+  }
+
+  .pk { background: var(--success); }
+  .pp { background: var(--warning); }
+  .pg { background: var(--danger); }
+
+  .leg {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 16px;
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .lk { color: var(--success); }
+  .lp { color: var(--warning); }
+  .lg { color: var(--danger); }
+
+  #fb {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  .fb,
+  .rb {
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 13px;
+  }
+
+  .fb:hover,
+  .rb:hover {
+    background: #f3f4f6;
+  }
+
+  .fb.on {
+    background: #111827;
+    color: white;
+    border-color: #111827;
+  }
+
+  .rb.warn {
+    background: #fee2e2;
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+
+  .sec-hdr {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    margin-top: 18px;
+    background: white;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+
+  .sec-hdr:hover {
+    background: var(--bg-soft);
+  }
+
+  .sdot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .sname {
+    font-size: 16px;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .stog {
+    transition: transform .2s ease;
+  }
+
+  .stog.o {
+    transform: rotate(90deg);
+  }
+
+  .sbody {
+    padding-top: 14px;
+  }
+
+  .qr {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .top-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .qp {
+    min-width: 28px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+
+  .qp[data-v="4"] {
+    background: #fee2e2;
+    color: var(--danger);
+  }
+
+  .qp[data-v="3"] {
+    background: #fef3c7;
+    color: var(--warning);
+  }
+
+  .qp[data-v="2"] {
+    background: #dbeafe;
+    color: var(--info);
+  }
+
+  .qp[data-v="1"] {
+    background: #f3f4f6;
+    color: #4b5563;
+  }
+
+  .qt {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .tb {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: white;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+  }
+
+  .tb.k {
+    background: #dcfce7;
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .tb.p {
+    background: #fef3c7;
+    border-color: var(--warning);
+    color: var(--warning);
+  }
+
+  .tb.g {
+    background: #fee2e2;
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .answer-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .answer-box label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 14px;
+    resize: vertical;
+    font-size: 14px;
+    line-height: 1.5;
+    background: #fafafa;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--info);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+  }
+</style>
+
+<div id="sum"></div>
+<div class="prog">
+  <div class="pk" id="pk"></div>
+  <div class="pp" id="pp"></div>
+  <div class="pg" id="pg"></div>
+</div>
+<div class="leg">
+  <span>Click the circle to mark each question:</span>
+  <span class="li"><span class="tb k" style="width:18px;height:18px;font-size:10px;pointer-events:none">✓</span><span
+      class="lk">Know it</span></span>
+  <span class="li"><span class="tb p" style="width:18px;height:18px;font-size:10px;pointer-events:none">~</span><span
+      class="lp">Partial</span></span>
+  <span class="li"><span class="tb g" style="width:18px;height:18px;font-size:10px;pointer-events:none">✗</span><span
+      class="lg">Gap</span></span>
+  <span class="li"><span class="tb"
+      style="width:18px;height:18px;font-size:10px;pointer-events:none">○</span><span>Unset (click again to
+      clear)</span></span>
+</div>
+<div id="fb"></div>
+<div id="ql"></div>
+
+<script>
+  const S = [
+    {
+      n: "OOP", c: "#7F77DD", q: [
+        ["What is a class?", 4], ["What is an object?", 4], ["What is state of an object?", 2], ["What is behavior of an object?", 2],
+        ["What is the superclass of every class in Java?", 4], ["Explain the toString method", 3], ["What is the use of equals in Java?", 4],
+        ["Important things to consider when implementing equals", 1], ["What is hashCode used for in Java?", 4],
+        ["Explain inheritance with examples", 4], ["What is method overloading?", 3], ["What is method overriding?", 3],
+        ["Can a superclass reference variable hold a subclass object?", 1], ["Is multiple inheritance allowed in Java?", 4],
+        ["What is an interface?", 4], ["How do you define an interface?", 4], ["How do you implement an interface?", 4],
+        ["Tricky things about interfaces", 1], ["Can you extend an interface?", 4], ["Can a class implement multiple interfaces?", 4],
+        ["What is an abstract class?", 4], ["When do you use an abstract class?", 2], ["How do you define an abstract method?", 2],
+        ["Compare abstract class vs interface", 4], ["What is a constructor?", 4], ["What is a default constructor?", 3],
+        ["How do you call a superclass constructor from a constructor?", 1], ["What is the use of this?", 4],
+        ["Can a constructor be called directly from a method?", 2], ["Is super constructor called with no explicit call from subclass?", 2],
+        ["What is polymorphism?", 4], ["What is the use of instanceof in Java?", 2], ["What is coupling?", 1], ["What is cohesion?", 1],
+        ["What is encapsulation?", 4], ["What is an inner class?", 2], ["What is a static inner class?", 2],
+        ["Can you create an inner class inside a method?", 1], ["What is an anonymous class?", 1]
+      ]
+    },
+    {
+      n: "Java Platforms", c: "#1D9E75", q: [
+        ["What is platform independence?", 4], ["What is bytecode?", 3], ["Compare the JDK, JRE, and JVM", 4],
+        ["What is the purpose of a classloader in Java?", 3]
+      ]
+    },
+    {
+      n: "JVM, Memory & GC", c: "#1D9E75", q: [
+        ["Describe the Java memory model", 0], ["Differences between Heap and Stack memory in Java", 0],
+        ["Shallow copy vs deep copy", 0], ["Maximum heap size of 32-bit and 64-bit JVM", 0],
+        ["Size of int/double/float in 64-bit JVM", 0], ["What is garbage collection?", 0],
+        ["Name a few garbage collectors", 0], ["What does stop-the-world mean in GC?", 0],
+        ["How to set JVM heap size?", 0], ["How to set garbage collector?", 0], ["How to tune a JVM?", 0],
+        ["How to deal with OutOfMemoryError?", 0], ["What do -Xms5m -Xmx5m options do?", 0]
+      ]
+    },
+    {
+      n: "Exception Handling", c: "#7F77DD", q: [
+        ["What is the importance of exception handling?", 4], ["Difference between throw and throws?", 4],
+        ["What is the purpose of a finally block?", 3], ["In what scenarios is finally NOT executed?", 1],
+        ["Is try without catch allowed? Without finally?", 1], ["What is the hierarchy for exception-handling classes?", 4],
+        ["Difference between an error and an exception", 2], ["Difference between checked and unchecked exceptions", 4],
+        ["How do you throw an exception from a method?", 2], ["What happens when you throw a checked exception from a method?", 2],
+        ["Options to eliminate compilation errors with checked exceptions", 1], ["How do you create a custom exception?", 4],
+        ["How do you handle multiple exception types in one catch block?", 1], ["Explain try-with-resources", 1],
+        ["How does try-with-resources work?", 1], ["Exception handling best practices", 1]
+      ]
+    },
+    {
+      n: "Generics", c: "#7F77DD", q: [
+        ["What are generics?", 4], ["Why do we need generics? Flexibility example.", 4],
+        ["How do you declare a generic class?", 4], ["Give an example of a generic method", 4]
+      ]
+    },
+    {
+      n: "Modifiers", c: "#7F77DD", q: [
+        ["What is the default class modifier?", 3], ["What is the private access modifier?", 3],
+        ["What is the default/package access modifier?", 3], ["What is the protected access modifier?", 3],
+        ["What is the public access modifier?", 3], ["Access types from a class in same package?", 3],
+        ["Access types from a class in different package?", 3], ["Access types from a subclass in same package?", 3],
+        ["Access types from a subclass in different package?", 3], ["Use of final modifier on a class?", 3],
+        ["Use of final modifier on a method?", 3], ["What is a final variable?", 3], ["What is a final argument?", 1],
+        ["What happens when a variable is marked volatile?", 3], ["What is a static variable?", 3]
+      ]
+    },
+    {
+      n: "Wrapper Classes", c: "#7F77DD", q: [
+        ["What are wrapper classes?", 4], ["Why do we need wrapper classes in Java?", 4],
+        ["Different ways of creating wrapper class instances", 4], ["Differences in the two ways of creating wrappers", 1],
+        ["What is autoboxing?", 3], ["Advantages of autoboxing", 2], ["What is casting?", 4],
+        ["What is implicit casting?", 1], ["What is explicit casting?", 1]
+      ]
+    },
+    {
+      n: "Strings", c: "#7F77DD", q: [
+        ["What is the String pool in Java?", 4], ["Are all strings immutable?", 4],
+        ["Where in memory are string values stored?", 4], ["Why be careful about string concatenation (+) in loops?", 4],
+        ["How do you solve a String manipulation problem?", 2],
+        ["Differences between String, StringBuilder, and StringBuffer", 4], ["Examples of String utility methods", 2]
+      ]
+    },
+    {
+      n: "ArrayLists", c: "#185FA5", q: [
+        ["Compare Array and ArrayList", 4], ["Relationship among List, ArrayList, and LinkedList", 4],
+        ["Linked List time complexity", 4], ["How is ArrayList implemented?", 4],
+        ["What is DEFAULT_CAPACITY in ArrayList source code?", 2], ["What is elementData in ArrayList source code?", 2],
+        ["How does ArrayList grow in size?", 3], ["How to get length from Array vs ArrayList?", 1],
+        ["What are polymorphic algorithms?", 1], ["How to sort a List of custom objects using Collections?", 2]
+      ]
+    },
+    {
+      n: "Streams & Functional", c: "#185FA5", q: [
+        ["What is functional programming?", 3], ["Give an example of functional programming", 3],
+        ["What is a Stream?", 3], ["Explain Streams with an example", 2], ["What are terminal operations in Streams?", 3],
+        ["What are lambda expressions?", 3], ["Give an example of a lambda expression", 3],
+        ["Relationship between lambdas and functional interfaces", 1], ["What is a Predicate?", 1],
+        ["What is the Function functional interface?", 1], ["What is a Consumer?", 1],
+        ["Functional interfaces with multiple arguments", 1], ["Can you have primitives in Stream<E>? Java 8 solution?", 1],
+        ["Data type of each element in IntStream?", 1], ["Why IntStream instead of Stream<Integer>?", 1],
+        ["What happens if you apply a terminal op to a stream twice?", 2]
+      ]
+    },
+    {
+      n: "Arrays (DSA)", c: "#D85A30", q: [
+        ["What is the array data structure? Applications?", 4], ["Write code to create an array in any language", 4],
+        ["Time complexity of array insert/search/delete", 4], ["What is a 2D array? Write code to create one", 2],
+        ["Are Java arrays primitives or objects?", 0], ["Why can't you find [] class in JDK?", 2],
+        ["Where is an Array stored in memory? Why?", 4], ["Can you use Generics with an Array?", 2],
+        ["Loop through an array in 4 different ways", 2], ["What is java.util.Arrays class?", 1],
+        ["How to sort an array using Java API?", 2], ["What do Comparator and Comparable do? Which is natural ordering?", 4],
+        ["How to sort an array of custom objects (e.g. Student)?", 2], ["How to convert an array to List and vice versa?", 1]
+      ]
+    },
+    {
+      n: "Linked Lists (DSA)", c: "#D85A30", q: [
+        ["What is a linked list data structure? Applications?", 4], ["Difference between Array and Linked List", 4],
+        ["Write code to create a Linked List in any language", 4], ["Linked List time complexity", 4],
+        ["How to detect if a Linked List has a cycle?", 2], ["Compare LinkedList and ArrayList", 4],
+        ["What does the Node inner class do in LinkedList?", 1], ["Time complexity of LinkedList.contains(object)?", 1]
+      ]
+    },
+    {
+      n: "Stacks & Queues", c: "#D85A30", q: [
+        ["What is a stack? Applications? Operations?", 4],
+        ["Time complexity of insert/search/delete for stacks and queues", 4],
+        ["What is a queue? Applications? Operations?", 4], ["How to create a stack and queue in any language?", 4],
+        ["What is Deque? Why can it replace the Stack class?", 0], ["Why can LinkedList be both a queue and stack ADT?", 2]
+      ]
+    },
+    {
+      n: "Hash Maps", c: "#D85A30", q: [
+        ["What is a hash map? Applications? Operations?", 0], ["Explain the internal working of a HashMap", 4],
+        ["HashMap time complexity", 4], ["Requirement for an object to be used as a HashMap key?", 4],
+        ["Why does Map key implement equals?", 4], ["Why does Map key implement hashCode?", 4],
+        ["How to implement a hashCode() function?", 3], ["What is loadFactor? What is DEFAULT_LOAD_FACTOR?", 2],
+        ["What is the default size of HashMap?", 2], ["How to handle hash collisions in a hash table?", 4]
+      ]
+    },
+    {
+      n: "Sets", c: "#D85A30", q: [
+        ["Compare Set and List", 4], ["Compare TreeSet and HashSet", 0],
+        ["When should you use TreeSet over HashSet?", 3], ["List Set operations and time complexity", 2],
+        ["How are TreeSet and HashSet implemented?", 1]
+      ]
+    },
+    {
+      n: "Trees", c: "#D85A30", q: [
+        ["What are BST properties?", 4], ["Does BST allow duplicate elements? Why?", 4],
+        ["How to traverse a binary tree?", 2], ["How to implement a BST and three traversal orders?", 2],
+        ["What is the height of a full and balanced binary tree?", 4], ["In which case is BST search not efficient?", 3],
+        ["How to rebalance an unbalanced tree?", 2], ["What is a self-balancing BST?", 4],
+        ["What are two popular self-balancing BSTs?", 2], ["Does Java collection have a BST implementation?", 1]
+      ]
+    },
+    {
+      n: "Searching", c: "#D85A30", q: [
+        ["Does binary search work on an unsorted array?", 4], ["Write a binary search function in any language", 3],
+        ["How to search an element using Java built-in method?", 3],
+        ["How can you do binary search with a custom object?", 3],
+        ["How to implement binary search using recursion AND iteration?", 2]
+      ]
+    },
+    {
+      n: "Sorting", c: "#D85A30", q: [
+        ["What does divide and conquer mean?", 4], ["What does stable sort mean?", 4],
+        ["When to use merge sort over quick sort?", 2], ["What is a pivot in quick sort? How to pick one?", 3]
+      ]
+    },
+    {
+      n: "Big O Notation", c: "#D85A30", q: [
+        ["Compute 3 × log₂(16)", 4], ["Rank common Big O from slowest to fastest growth", 4],
+        ["Difference between time and space complexity", 4]
+      ]
+    },
+    { n: "Min/Max Heap", c: "#D85A30", q: [["Explain min/max heap", 2]] },
+    {
+      n: "Graphs", c: "#D85A30", q: [
+        ["What is a graph data structure?", 4], ["How to traverse a graph?", 2],
+        ["How to find the shortest path between two nodes?", 2],
+        ["Which data structure do you need to implement BFS?", 2],
+        ["Which data structure do you need to implement DFS?", 2],
+        ["What is a minimum spanning tree (MST)?", 1]
+      ]
+    },
+    {
+      n: "Recursion", c: "#D85A30", q: [
+        ["How to implement recursion?", 4], ["What is a base case in recursion?", 2], ["What is a recursion tree?", 2],
+        ["What is stack overflow? Why does recursion cause it? How to prevent?", 4],
+        ["Write code to generate Fibonacci numbers recursively", 4]
+      ]
+    },
+    {
+      n: "Dynamic Programming", c: "#D85A30", q: [
+        ["What is DP?", 3], ["What are some advantages of DP?", 3], ["Solve the staircase problem using DP", 4]
+      ]
+    },
+    {
+      n: "Maven", c: "#BA7517", q: [
+        ["What is Maven?", 0], ["How do you build your Java app?", 0], ["How do you manage dependencies?", 4],
+        ["How does Maven Standard Directory Layout look?", 2], ["How to configure Maven?", 0],
+        ["What is settings.xml?", 1], ["What is the Maven lifecycle?", 0], ["What are some common Maven commands?", 3],
+        ["Where does Maven store dependencies (jar files)?", 1], ["What is a remote Maven repository?", 1],
+        ["Which IDE do you use to develop Java?", 2], ["How to debug Java?", 4],
+        ["What is reverse domain name notation? How is it used in pom.xml?", 1]
+      ]
+    },
+    {
+      n: "Logging", c: "#BA7517", q: [
+        ["Why do we use loggers?", 4], ["What is SLF4J? What does it mean to be a facade?", 2],
+        ["What are some concrete logging implementations in Java?", 1],
+        ["What are some benefits of using a logger?", 3], ["How can we create an instance of a logger in Java?", 3]
+      ]
+    },
+    {
+      n: "Docker", c: "#0F6E56", q: [
+        ["Compare Docker vs VM", 3], ["What is Docker? What are the advantages?", 3],
+        ["Explain the Docker architecture", 3], ["What is the lifecycle of a Docker container?", 2],
+        ["What does --rm flag do in docker run? Why is it good practice?", 2],
+        ["Relationship between a Docker registry and Docker Hub?", 1],
+        ["What does docker exec -it CONTAINER_ID bash do?", 1],
+        ["How to show logs (stdout/stderr) for a container?", 1], ["How to build a Dockerfile?", 0],
+        ["How to create a Docker image?", 4], ["What is a base image?", 4], ["What is the Alpine image?", 1]
+      ]
+    }
+  ];
+
+  const TI = { k: '✓', p: '~', g: '✗', '': '○' };
+  let status = {}, filt = 'all', openSecs = {}, resetWait = false, resetT = null;
+
+  async function load() {
+    try { const r = await window.storage.get('mcr_sa'); if (r) status = JSON.parse(r.value); } catch (e) { }
+    render();
+  }
+  async function save() { try { await window.storage.set('mcr_sa', JSON.stringify(status)); } catch (e) { } }
+  const key = (si, qi) => `${si}_${qi}`;
+
+  function cycle(si, qi) {
+    const k = key(si, qi), c = status[k];
+    if (!c) status[k] = 'k';
+    else if (c === 'k') status[k] = 'p';
+    else if (c === 'p') status[k] = 'g';
+    else delete status[k];
+    save();
+    // Just update this button + summary rather than full re-render
+    const btn = document.querySelector(`[data-id="${si}_${qi}"]`);
+    if (btn) { const s = status[k] || ''; btn.className = 'tb ' + s; btn.textContent = TI[s] || '○'; }
+    updateSummary();
+  }
+
+  function getStats() {
+    let total = 0, known = 0, partial = 0, gap = 0;
+    S.forEach((sec, si) => sec.q.forEach((_, qi) => {
+      total++; const s = status[key(si, qi)];
+      if (s === 'k') known++; else if (s === 'p') partial++; else if (s === 'g') gap++;
+    }));
+    return { total, known, partial, gap, unset: total - known - partial - gap };
+  }
+
+  function updateSummary() {
+    const st = getStats(), t = st.total || 1;
+    document.getElementById('sum').innerHTML = `
+    <div class="sblk"><div class="snum k">${st.known}</div><div class="slbl">know it</div></div>
+    <div class="sdiv"></div>
+    <div class="sblk"><div class="snum p">${st.partial}</div><div class="slbl">partial</div></div>
+    <div class="sdiv"></div>
+    <div class="sblk"><div class="snum g">${st.gap}</div><div class="slbl">gap</div></div>
+    <div class="sdiv"></div>
+    <div class="sblk"><div class="snum u">${st.unset}</div><div class="slbl">unreviewed</div></div>
+    <div class="stot">${st.total} questions total</div>`;
+    document.getElementById('pk').style.width = (st.known / t * 100) + '%';
+    document.getElementById('pp').style.width = (st.partial / t * 100) + '%';
+    document.getElementById('pg').style.width = (st.gap / t * 100) + '%';
+  }
+
+  function visible(si, qi, q) {
+    if (filt === 'all') return true;
+    const s = status[key(si, qi)];
+    if (filt === 'needs') return s === 'p' || s === 'g' || !s;
+    if (filt === 'gaps') return s === 'g';
+    if (filt === 'p4') return q[1] === 4;
+    return true;
+  }
+
+  function renderFilters() {
+    const fs = [{ id: 'all', l: 'All' }, { id: 'needs', l: 'Not confident' }, { id: 'gaps', l: 'Gaps only' }, { id: 'p4', l: 'Priority 4 only' }];
+    document.getElementById('fb').innerHTML = fs.map(f => `<button class="fb${filt === f.id ? ' on' : ''}" onclick="setFilt('${f.id}')">${f.l}</button>`).join('') +
+      `<button class="rb${resetWait ? ' warn' : ''}" onclick="doReset()">${resetWait ? 'Confirm reset?' : 'Reset'}</button>`;
+  }
+
+  function renderList() {
+    document.getElementById('ql').innerHTML = S.map((sec, si) => {
+      const vqs = sec.q.map((q, qi) => ({ q, qi, vis: visible(si, qi, q) })).filter(x => x.vis);
+      if (!vqs.length) return '';
+      const isOpen = openSecs[si] === true;
+      const secStats = sec.q.reduce((a, _, qi) => { const s = status[key(si, qi)]; if (s === 'k') a.k++; else if (s === 'p') a.p++; else if (s === 'g') a.g++; return a; }, { k: 0, p: 0, g: 0 });
+      const cntHtml = `<span style="color:var(--color-text-success)">${secStats.k}✓</span> <span style="color:var(--color-text-warning)">${secStats.p}~</span> <span style="color:var(--color-text-danger)">${secStats.g}✗</span>`;
+      const rows = vqs.map(({ q, qi }) => {
+  const s = status[key(si, qi)] || '';
+
+  return `
+    <div class="qr">
+
+      <div class="top-row">
+
+        <span class="qp" data-v="${q[1]}">
+          ${q[1] || ''}
+        </span>
+
+        <span class="qt">
+          ${q[0]}
+        </span>
+
+        <button 
+          class="tb ${s}" 
+          data-id="${si}_${qi}" 
+          onclick="cycle(${si},${qi})">
+          ${TI[s] || '○'}
+        </button>
+
+      </div>
+
+      <div class="answer-box">
+        <label>Your Answer</label>
+
+        <textarea
+          placeholder="Write your answer here...">
+        </textarea>
+      </div>
+
+    </div>
+  `;
+}).join('');
+      return `<div>
+      <div class="sec-hdr" onclick="toggleSec(${si})">
+        <span class="sdot" style="background:${sec.c}"></span>
+        <span class="sname">${sec.n}</span>
+        <span class="scnt">${cntHtml}</span>
+        <span class="stog${isOpen ? ' o' : ''}">▶</span>
+      </div>
+      ${isOpen ? `<div class="sbody">${rows}</div>` : ''}
+    </div>`;
+    }).join('');
+  }
+
+  function render() { updateSummary(); renderFilters(); renderList(); }
+
+  function setFilt(f) { filt = f; renderList(); renderFilters(); }
+  function toggleSec(si) { openSecs[si] = openSecs[si] !== true; renderList(); }
+  function doReset() {
+    if (!resetWait) {
+      resetWait = true; renderFilters();
+      resetT = setTimeout(() => { resetWait = false; renderFilters(); }, 3000);
+      return;
+    }
+    clearTimeout(resetT); resetWait = false;
+    status = {}; save(); render();
+  }
+  window.cycle = cycle; window.setFilt = setFilt; window.toggleSec = toggleSec; window.doReset = doReset;
+  load();
+</script>
